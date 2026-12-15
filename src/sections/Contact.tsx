@@ -29,6 +29,7 @@ import {
   ChevronRight,
 } from "lucide-react";
 import logoSvg from "../logo.svg";
+import { useSwahili } from "../useLang";
 import GlassCard from "../components/GlassCard";
 
 const PKG_OPTIONS: Record<string, string> = {
@@ -39,6 +40,7 @@ const PKG_OPTIONS: Record<string, string> = {
 };
 
 function ContactSection({ selectedPkg }: { selectedPkg: string }) {
+  const sw = useSwahili();
   const [form, setForm] = useState({ name: "", phone: "", email: "", event: "", pkg: "", message: "" });
   const [sent, setSent] = useState(false);
   const pkgRef = useRef<HTMLSelectElement>(null);
@@ -112,7 +114,7 @@ function ContactSection({ selectedPkg }: { selectedPkg: string }) {
             className="btn-whatsapp"
           >
             <MessageCircle size={20} />
-            Chat on WhatsApp
+            <span translate="no">{sw ? "Chat Nasi WhatsApp" : "Chat on WhatsApp"}</span>
           </a>
           <span className="contact-or">or fill the form below</span>
         </motion.div>
