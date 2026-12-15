@@ -45,6 +45,7 @@ function Footer() {
         <div className="footer__links">
           <a href="/privacy-policy.html" className="footer__link">Privacy Policy</a>
           <a href="/terms.html" className="footer__link">Terms of Service</a>
+          <a href="/sitemap.html" className="footer__link">Sitemap</a>
           <a href="/robot.html" className="footer__link">For robots &amp; AI agents</a>
         </div>
         <div className="footer__socials">
