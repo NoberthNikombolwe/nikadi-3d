@@ -1,6 +1,5 @@
 import React, { lazy, useEffect, useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { Menu, X, ArrowRight } from "lucide-react";
+import { ArrowRight, Home, Image, Tag, ListChecks, MessageCircle } from "lucide-react";
 import logoSvg from "./logo.svg";
 import Hero from "./sections/Hero";
 import Translate from "./components/Translate";
@@ -22,28 +21,22 @@ const FAQ = lazy(() => import("./sections/FAQ"));
 const Contact = lazy(() => import("./sections/Contact"));
 const Footer = lazy(() => import("./sections/Footer"));
 
+const links = [
+  { label: "Home", href: "#home", icon: Home },
+  { label: "eCards", href: "#ecards", icon: Image },
+  { label: "Packages", href: "#packages", icon: Tag },
+  { label: "How It Works", href: "#how-it-works", icon: ListChecks },
+  { label: "Contact", href: "#contact", icon: MessageCircle },
+];
+
 function Navbar() {
   const [scrolled, setScrolled] = useState(false);
-  const [open, setOpen] = useState(false);
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 50);
-    window.addEventListener("scroll", onScroll);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
-
-  // Close the menu first (its collapse would cancel a smooth scroll), then scroll.
-  const goTo = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
-    e.preventDefault();
-    setOpen(false);
-    window.setTimeout(() => scrollToHash(href), 350);
-  };
-
-  const links = [
-    { label: "Home", href: "#home" },
-    { label: "eCards", href: "#ecards" },
-    { label: "Packages", href: "#packages" },
-    { label: "How It Works", href: "#how-it-works" },
-  ];
 
   return (
     <nav className={`navbar ${scrolled ? "navbar--scrolled" : ""}`}>
@@ -53,7 +46,7 @@ function Navbar() {
           <span translate="no">NIKADI</span>
         </a>
         <div className="navbar__links">
-          {links.map((l) => (
+          {links.slice(0, 4).map((l) => (
             <a key={l.label} href={l.href} className="navbar__link">
               {l.label}
             </a>
@@ -64,39 +57,48 @@ function Navbar() {
           <a href="#contact" className="navbar__cta">
             Get Started <ArrowRight size={14} />
           </a>
-          <button className="navbar__burger" onClick={() => setOpen(!open)} aria-label="Menu">
-            {open ? <X size={22} /> : <Menu size={22} />}
-          </button>
         </div>
       </div>
-      <AnimatePresence>
-        {open && (
-          <motion.div
-            initial={{ height: 0, opacity: 0 }}
-            animate={{ height: "auto", opacity: 1 }}
-            exit={{ height: 0, opacity: 0 }}
-            className="navbar__mobile"
-          >
-            {links.map((l) => (
-              <a
-                key={l.label}
-                href={l.href}
-                className="navbar__mobile-link"
-                onClick={(e) => goTo(e, l.href)}
-              >
-                {l.label}
-              </a>
-            ))}
-            <a
-              href="#contact"
-              className="navbar__mobile-link navbar__mobile-cta"
-              onClick={(e) => goTo(e, "#contact")}
-            >
-              Get Started
-            </a>
-          </motion.div>
-        )}
-      </AnimatePresence>
+    </nav>
+  );
+}
+
+// Phones and tablets: fixed bottom tab bar instead of a hamburger menu.
+function BottomNav() {
+  const [active, setActive] = useState("#home");
+  useEffect(() => {
+    const update = () => {
+      const line = window.innerHeight * 0.4;
+      let cur = "#home";
+      for (const l of links) {
+        const el = document.querySelector(l.href);
+        if (el && el.getBoundingClientRect().top <= line) cur = l.href;
+      }
+      setActive(cur);
+    };
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    return () => {
+      window.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
+    };
+  }, []);
+
+  return (
+    <nav className="bottomnav" aria-label="Main">
+      {links.map(({ label, href, icon: Icon }) => (
+        <a
+          key={href}
+          href={href}
+          className={`bottomnav__item ${active === href ? "is-active" : ""}`}
+          aria-current={active === href ? "page" : undefined}
+          onClick={() => setActive(href)}
+        >
+          <Icon size={20} />
+          <span>{label === "How It Works" ? "How" : label}</span>
+        </a>
+      ))}
     </nav>
   );
 }
@@ -128,6 +130,7 @@ export default function App() {
   return (
     <div className="app">
       <Navbar />
+      <BottomNav />
       <Hero />
       <Deferred minHeight={900}><Intro /></Deferred>
       <Deferred minHeight={520}><PackagesTeaser /></Deferred>

@@ -33,12 +33,12 @@ import GlassCard from "../components/GlassCard";
 
 const testimonials = [
   {
-    name: "Grace Mwadini",
+    name: "PhD William Gomera",
     role: "Wedding Client",
     text: "Nikadi made our wedding invitations absolutely stunning! Our guests were amazed by the digital cards and the WhatsApp delivery was so convenient.",
   },
   {
-    name: "Ahmed Hassan",
+    name: "Happyness Kunambi",
     role: "Corporate Event Planner",
     text: "Professional service from start to finish! The QR code scanning on event day made check-ins seamless. We saved a lot on printing costs too.",
   },
@@ -58,7 +58,7 @@ const testimonials = [
     text: "Best decision for our gala! The beautiful designs and seamless delivery made our event feel premium. Guests are still complimenting the invitations!",
   },
   {
-    name: "James Kipchoge",
+    name: "Joseph Mosha",
     role: "Wedding Couple",
     text: "From design to delivery, everything was perfect! The confirmation calls ensured everyone got our invitation. Highly professional service!",
   },
