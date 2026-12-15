@@ -1,3 +1,29 @@
-# https://www.robotstxt.org/robotstxt.html
+# Humans use "/". Robots and AI agents: see /robot.html, /nikadi.json and /llms.txt
 User-agent: *
-Disallow:
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+Sitemap: https://nikadi.co.tz/sitemap.xml

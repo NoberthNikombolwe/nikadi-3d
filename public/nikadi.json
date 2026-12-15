@@ -1,0 +1,202 @@
+{
+  "schema": "nikadi-site-data/1.0",
+  "name": "Nikadi",
+  "tagline": "Where Modern Invitations Begin.",
+  "summary": "Nikadi designs digital e-card invitations and delivers them to guests via WhatsApp and SMS, with confirmation calls, reminders and QR-code check-in on event day.",
+  "country": "Tanzania",
+  "location": {
+    "city": "Dar es Salaam",
+    "address": "Posta House, Floor 1"
+  },
+  "currency": "TZS",
+  "pricing_unit": "per card",
+  "contact": {
+    "email": "info@nikadi.co.tz",
+    "phones": [
+      "+255750301111",
+      "+255747639180"
+    ],
+    "whatsapp": "https://wa.me/255750301111",
+    "instagram": "https://www.instagram.com/nikadi_tz/",
+    "facebook": "https://www.facebook.com/61583301514369/about/",
+    "response_time": "within a few hours"
+  },
+  "event_types": [
+    "Wedding",
+    "Send-Off",
+    "Birthday",
+    "Graduation",
+    "Corporate Event",
+    "Baby Shower",
+    "Other"
+  ],
+  "packages": [
+    {
+      "id": "basic",
+      "name": "Basic",
+      "price": 800,
+      "features": [
+        "Custom eCard design",
+        "Card delivered to event host"
+      ]
+    },
+    {
+      "id": "standard",
+      "name": "Standard",
+      "price": 1000,
+      "features": [
+        "Everything in Basic",
+        "WhatsApp & SMS to all guests",
+        "QR code scanning on event day"
+      ]
+    },
+    {
+      "id": "premium",
+      "name": "Premium",
+      "price": 1200,
+      "features": [
+        "Everything in Standard",
+        "Confirmation calls to guests",
+        "Attendance confirmation tracking"
+      ],
+      "popular": true
+    },
+    {
+      "id": "exclusive",
+      "name": "Exclusive",
+      "price": 1500,
+      "features": [
+        "Everything in Premium",
+        "Thank-you SMS to all guests",
+        "Bulk SMS services included"
+      ]
+    }
+  ],
+  "volume_pricing": "Events with more than 500 guests: ask for volume pricing via WhatsApp.",
+  "services": [
+    {
+      "name": "Premium eCard Design",
+      "description": "Custom digital invitation cards designed for the specific event and style."
+    },
+    {
+      "name": "WhatsApp & SMS Delivery",
+      "description": "Invitations sent directly to every guest's phone via WhatsApp and SMS; no app download or login for guests."
+    },
+    {
+      "name": "Confirmation Calls",
+      "description": "Recipients are personally called to confirm they received and opened the invitation."
+    },
+    {
+      "name": "Event Reminders",
+      "description": "Reminder messages sent to guests the day before the event."
+    },
+    {
+      "name": "Smart QR Check-In",
+      "description": "On event day Nikadi staff scan each guest's unique QR code for entry."
+    },
+    {
+      "name": "Guest Insights",
+      "description": "Delivery confirmation and attendance tracking."
+    }
+  ],
+  "ecard_designs": [
+    {
+      "name": "Royal Garden",
+      "category": "Wedding"
+    },
+    {
+      "name": "Golden Toast",
+      "category": "Send-Off"
+    },
+    {
+      "name": "Midnight Bloom",
+      "category": "Birthday"
+    },
+    {
+      "name": "Studio Classic",
+      "category": "Corporate"
+    },
+    {
+      "name": "New Chapter",
+      "category": "Graduation"
+    }
+  ],
+  "process": [
+    {
+      "step": 1,
+      "title": "We design your eCard",
+      "detail": "Tell us about your event; we create a custom digital invitation."
+    },
+    {
+      "step": 2,
+      "title": "WhatsApp + SMS delivery",
+      "detail": "We send the invitation to every guest and follow up with confirmation calls."
+    },
+    {
+      "step": 3,
+      "title": "QR check-in on the day",
+      "detail": "Our team arrives with scanning devices; each guest checks in with a unique QR code."
+    }
+  ],
+  "how_to_order": "Message on WhatsApp or submit the contact form on the website (it opens a pre-filled WhatsApp message with name, phone, email, event type, package and message).",
+  "faq": [
+    {
+      "q": "How long does it take to design the e-cards?",
+      "a": "Typically 2-3 business days. Rush orders have a 24-hour turnaround."
+    },
+    {
+      "q": "How does the QR code scanning work?",
+      "a": "Each e-card contains a unique QR code. On event day, Nikadi brings scanning devices to verify each guest's arrival instantly."
+    },
+    {
+      "q": "Are the e-cards secure and spam-free?",
+      "a": "Nikadi uses direct WhatsApp and SMS channels, with no third-party involvement. Guest data is kept confidential."
+    },
+    {
+      "q": "Where does Nikadi operate?",
+      "a": "Nikadi is based in Dar es Salaam, Tanzania, and serves events across Tanzania by delivering invitations digitally via WhatsApp and SMS."
+    }
+  ],
+  "stats_claimed_by_business": {
+    "happy_clients": "120+",
+    "ecards_sent": "10K+",
+    "events_managed": "180+",
+    "success_rate": "99%"
+  },
+  "pages": {
+    "human": "/",
+    "robot": "/robot.html",
+    "llms": "/llms.txt",
+    "data": "/nikadi.json",
+    "privacy": "/privacy-policy.html",
+    "terms": "/terms.html"
+  },
+  "service_area": [
+    "Tanzania",
+    "Dar es Salaam"
+  ],
+  "languages": [
+    "en",
+    "sw"
+  ],
+  "keywords": [
+    "digital invitations Tanzania",
+    "kadi za harusi",
+    "kadi za mwaliko",
+    "e-card invitation Dar es Salaam",
+    "WhatsApp wedding invitation",
+    "QR code event check-in"
+  ],
+  "payment_terms": {
+    "payments": "Two payments only: an advance before sending starts, and the balance for any additional cards on the event day.",
+    "example": "50 cards at Tsh 1,000 each: advance Tsh 50,000.",
+    "official_channel": {
+      "method": "M-PESA Lipa Namba",
+      "number": "358229342",
+      "name": "NIKADI ENTERPRISES"
+    },
+    "warning": "All payments go through the official channel, never personal accounts.",
+    "after_payment": "Tell Nikadi after paying so cards start being sent."
+  },
+  "data_retention": "All guest contacts are deleted after the event is complete."
+}
