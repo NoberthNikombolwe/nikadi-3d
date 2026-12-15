@@ -44,9 +44,9 @@ function Intro() {
           </a>
           <div className="hero-strip__panel">
             {[
-              { icon: Sparkles, title: "eCard Design", desc: "Custom digital invitations designed for your event." },
-              { icon: MessageCircle, title: "WhatsApp & SMS", desc: "Delivered straight to every guest's phone." },
-              { icon: QrCode, title: "QR Check-In", desc: "Seamless arrivals with unique guest passes." },
+              { icon: Sparkles, title: "eCard Design", desc: "We design custom digital invitations for your event." },
+              { icon: MessageCircle, title: "WhatsApp & SMS", desc: "We deliver straight to every guest's phone." },
+              { icon: QrCode, title: "QR Check-In", desc: "We make arrivals seamless with unique guest passes." },
             ].map((s) => (
               <div key={s.title} className="hero-strip__item">
                 <div className="hero-strip__icon"><s.icon size={20} /></div>
@@ -67,16 +67,16 @@ function Intro() {
               viewport={{ once: true }}
               className="about__copy"
             >
-              <span className="pill-label">About Nikadi</span>
+              <span className="pill-label">About us</span>
               <h2 className="section__title" style={{ textAlign: "left" }}>
-                The best invitation team in town
+                We are Nikadi, the invitation team you can trust
               </h2>
               <p className="about__text">
-                From the first design to the final guest through the door, we handle every step so you can enjoy your celebration.
+                We are a Tanzanian digital invitation service based in Dar es Salaam. From the first design to the final guest through the door, we handle every step so you can enjoy your celebration.
               </p>
               <div className="about__cta">
                 <CheckCircle size={16} />
-                <span>Plan your event with the right tools and a team that cares.</span>
+                <span>Plan your event with the right tools and a team that cares about it as much as you do.</span>
                 <a href="#packages" className="about__cta-btn">Learn more <ArrowRight size={13} /></a>
               </div>
             </motion.div>

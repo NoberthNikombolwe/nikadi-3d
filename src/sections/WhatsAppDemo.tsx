@@ -48,7 +48,7 @@ function WhatsAppDemo() {
               WhatsApp + SMS<br />to every guest
             </h2>
             <p style={{ color: "var(--tx3)", lineHeight: 1.7, margin: "1.5rem 0 2rem" }}>
-              Every package includes WhatsApp and SMS delivery. Guests receive your beautiful eCard directly on their phone — no app download, no login required.
+              Every package includes WhatsApp and SMS delivery. We send your beautiful eCard straight to each guest's phone — no app download, no login required.
             </p>
             <div className="whatsapp-demo__stats">
               {[

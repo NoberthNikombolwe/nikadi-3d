@@ -65,7 +65,7 @@ function TwoPathsSection() {
           className="section__header"
         >
           <span className="eyebrow-label">NIKADI · HOW WE WORK</span>
-          <h2 className="section__title">One invitation team,<br />two ways we deliver</h2>
+          <h2 className="section__title">We are one invitation team,<br />with two ways to deliver</h2>
         </motion.div>
         <div className="two-paths__grid">
           {paths.map((p, i) => (

@@ -1,3 +1,4 @@
+import { useSwahili } from "../useLang";
 import React, { useRef, useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
@@ -59,6 +60,8 @@ function Hero() {
   // Which card is the big one. Hover / focus / tap moves it; otherwise it rotates by itself.
   const [active, setActive] = useState(1);
   const [paused, setPaused] = useState(false);
+  // Key phrases are worded by hand in Swahili (translate="no" keeps Google Translate away from them).
+  const sw = useSwahili();
   useEffect(() => {
     if (paused || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const t = window.setInterval(() => setActive((a) => (a + 1) % showCards.length), 4500);
@@ -84,10 +87,11 @@ function Hero() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7, delay: 0.1 }}
               className="hero__title"
+              translate="no"
             >
-              Your invitation,
+              {sw ? "Mwaliko wako," : "Your invitation,"}
               <br />
-              <span className="gradient-text">in good hands.</span>
+              <span className="gradient-text">{sw ? "mikononi Mwako." : "in good hands."}</span>
             </motion.h1>
 
             <motion.p
@@ -96,7 +100,7 @@ function Hero() {
               transition={{ duration: 0.7, delay: 0.2 }}
               className="hero__subtitle"
             >
-              Nikadi designs stunning digital e-cards and delivers them via WhatsApp &amp; SMS.
+              We are Nikadi. We design stunning digital e-cards and deliver them to your guests via WhatsApp &amp; SMS.
               We confirm receipt, send reminders, and manage QR check-in on your event day.
             </motion.p>
 
@@ -107,7 +111,7 @@ function Hero() {
               className="hero__cta"
             >
               <a href="#contact" className="btn-primary">
-                Let's Get Started <ArrowRight size={16} />
+                <span translate="no">{sw ? "Anza Sasa" : "Let's Get Started"}</span> <ArrowRight size={16} />
               </a>
               <a href="#how-it-works" className="hero__play" aria-label="See how it works">
                 <Play size={18} fill="currentColor" />

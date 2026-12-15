@@ -3,6 +3,7 @@ import { ArrowRight, Home, Image, Tag, ListChecks, MessageCircle } from "lucide-
 import logoSvg from "./logo.svg";
 import Hero from "./sections/Hero";
 import Translate from "./components/Translate";
+import { useSwahili } from "./useLang";
 import { Deferred, scrollToHash } from "./lazy";
 import "./App.css";
 
@@ -30,6 +31,7 @@ const links = [
 ];
 
 function Navbar() {
+  const sw = useSwahili();
   const [scrolled, setScrolled] = useState(false);
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 50);
@@ -55,7 +57,7 @@ function Navbar() {
         <div className="navbar__actions">
           <Translate />
           <a href="#contact" className="navbar__cta">
-            Get Started <ArrowRight size={14} />
+            <span translate="no">{sw ? "Anza Sasa" : "Get Started"}</span> <ArrowRight size={14} />
           </a>
         </div>
       </div>
